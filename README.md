@@ -1,6 +1,6 @@
 # Property Search Map View (React + Redux Toolkit)
 
-An anonymized, production-derived example of a property search map built as a single Create React App application. Screen code lives in `src/app/main/home/`, cross-feature infrastructure in `src/app/shared/`. Product-specific naming, branding, domains, API keys, mock data, linting and every unrelated feature were removed; the login screen is out of scope, so requests reach the API unauthenticated.
+An anonymized, production-derived example of a property search map built as a single Create React App application. Screen code lives in `src/app/main/home/`, cross-feature infrastructure in `src/app/shared/`. Product-specific naming, branding, domains, API keys, mock data and every unrelated feature were removed; the login screen is out of scope, so requests reach the API unauthenticated.
 
 ## Features
 
