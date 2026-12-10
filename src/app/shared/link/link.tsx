@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import React, { AnchorHTMLAttributes, ReactElement } from 'react';
 import { Link } from 'react-router-dom';
-import { LocationState } from '@shared/link';
+import { LocationState } from './interfaces';
 import './link.scss';
 
 interface AppLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
