@@ -1,56 +1,34 @@
-# Property Search — map view
+# Property Search Map View (React + Redux Toolkit)
 
-A minimal, self-contained slice of a property search product: a Google map that loads
-properties from the API, clusters them by viewport, and marks premium listings.
+An anonymized, production-derived example of a property search map built as a single Create React App application. Screen code lives in `src/app/main/home/`, cross-feature infrastructure in `src/app/shared/`. Product-specific naming, branding, domains, API keys, mock data, linting and every unrelated feature were removed; the login screen is out of scope, so requests reach the API unauthenticated.
 
-Everything not needed by this screen has been removed. All endpoints, keys and domains
-are placeholders — see `.env.development`.
+## Features
 
-## Code samples
+- Property search over a real API, with the map viewport pushed into the request bounds.
+- Client-side marker clustering with `supercluster`, recomputed on every viewport change.
+- Premium listings masked: obfuscated coordinates plus a 5 km radius overlay.
+- Concat pagination in the slice, keyed on the page advance.
+- Filter changes debounced 600 ms; every failure mapped to a failure action.
+- Map controls driving an imperative `google.maps.Map` ref: zoom in, zoom out, recenter.
+- Token refresh interceptor that replays the original request once.
+- Lazy-loaded route with a one-shot reload on chunk failure.
+- Real API only: no mock mode, no fixtures, no seeded data.
 
-Four pieces worth reading first.
+## Tech stack
 
-### 1. Custom hook — [`src/app/main/home/shared/hooks/use-points.tsx`](src/app/main/home/shared/hooks/use-points.tsx)
+| Area | Tools |
+| --- | --- |
+| Framework | React 18, Create React App + CRACO, TypeScript 5.7 |
+| Routing | React Router 7 |
+| State | Redux Toolkit, redux-observable, RxJS 7 |
+| Map | google-map-react, Google Maps JavaScript API, supercluster |
+| HTTP | axios, axios-observable |
+| Models | class-transformer, reflect-metadata |
+| Styling | SCSS |
 
-Turns a heterogeneous API result (`Property | PropertiesGroup`) into GeoJSON features and
-runs them through `use-supercluster` against the current map bounds and zoom. Point
-construction is a pure function kept outside the hook, so clustering stays the only
-reactive part. Coordinates fall back from real to obfuscated ones, which is how the API
-hides exact addresses of premium listings.
+## Code highlights
 
-### 2. Redux Toolkit logic — [`src/app/main/home/shared/store/`](src/app/main/home/shared/store/)
-
-`redux-observable` epics plus a `createReducer` slice:
-
-- [`epics.ts`](src/app/main/home/shared/store/epics.ts) — `transformParams` strips the
-  bounding box in list view and the sorting in map view, so one endpoint serves both;
-  filter changes are debounced 600 ms; browser coordinates are injected only for
-  `orderBy: 'distance'`; every failure is mapped to a failure action instead of throwing.
-- [`reducer.ts`](src/app/main/home/shared/store/reducer.ts) — infinite-scroll pagination
-  by comparing `currentPage` before and after, and viewport persistence so the map opens
-  where the user left it.
-- [`selectors.ts`](src/app/main/home/shared/store/selectors.ts) — `createSelector` memoised
-  per slice, including a derived filter counter.
-
-### 3. React component — [`src/app/main/home/shared/components/map/map.tsx`](src/app/main/home/shared/components/map/map.tsx)
-
-The seam between declarative and imperative map APIs. `google-map-react` renders markers as
-React children, while a ref holds the underlying `google.maps.Map` for `panTo`/`setZoom`.
-Viewport changes are pushed into Redux as filter bounds; markers are memoised so panning
-does not rebuild them.
-
-Companion hook [`use-premium-ranges.ts`](src/app/main/home/shared/hooks/use-premium-ranges.ts)
-draws `google.maps.Circle` overlays imperatively on the same map instance and removes the
-previous ones before redrawing.
-
-## Notes on this slice
-
-- **Authentication is not included.** The session layer (token refresh interceptor, auth
-  and profile slices) is present because the data flow depends on it, but there is no
-  login screen, so requests reach the API unauthenticated and premium features stay
-  locked.
-- **No linting or formatting setup** is included; the Create React App ESLint plugin is
-  switched off in `craco.config.js`.
-- A few code paths survive from the full product but cannot be reached from this screen
-  (list-view sorting, navigation to a property page). They were left untouched rather
-  than rewritten.
+- [`src/app/main/home/shared/hooks/use-points.tsx`](src/app/main/home/shared/hooks/use-points.tsx) — custom hook that turns API results into GeoJSON features and clusters them by bounds and zoom.
+- [`src/app/main/home/shared/store/`](src/app/main/home/shared/store/) — `redux-observable` epics and the home slice: viewport-driven filters, debounce, concat pagination.
+- [`src/app/main/home/shared/components/map/map.tsx`](src/app/main/home/shared/components/map/map.tsx) — declarative `google-map-react` markers over an imperative `google.maps.Map` ref.
+- [`src/app/main/home/shared/hooks/use-premium-ranges.ts`](src/app/main/home/shared/hooks/use-premium-ranges.ts) — imperative `google.maps.Circle` overlays, cleared before each redraw.
