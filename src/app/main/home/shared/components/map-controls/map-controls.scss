@@ -1,0 +1,6 @@
+@use '/src/styles/vars' as *;
+
+.map-controls {position: absolute; top: calc((100vh - $header-height) / 2); right: 0; padding-right: $side-padding;
+  transform: translateY(-50%); z-index: 15;
+  &-zoom {margin-top: 1rem;}
+}

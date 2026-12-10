@@ -1,0 +1,9 @@
+@use '/src/styles/vars' as *;
+
+$marker-width: 52px;
+
+.marker {position: absolute; left: calc(-1 * $marker-width / 2); top: calc(-1 * $marker-width / 2);
+  width: $marker-width; height: $marker-width; background: $primary-bg; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  &-link {position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 50%;}
+}

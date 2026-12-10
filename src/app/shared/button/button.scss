@@ -1,0 +1,46 @@
+@use '/src/styles/vars' as *;
+
+.button {
+  @layer {
+    position: relative; display: inline-block; line-height: $icon-size; padding: 14px 20px;
+    background: $primary; margin: 0; border: 0; color: $primary-bg; font: 700 $default $font;
+    line-height: $icon-size; letter-spacing: -0.01rem; text-align: center; transition: all 0.6s;
+    border-radius: 16px; box-sizing: border-box; cursor: pointer; box-shadow: 0 8px 30px #1821262B;
+    &:hover {background: #3D3D3D; transition: all 0.2s;}
+    &:active {background: #000; transition: all 0.2s;}
+    &:disabled {background: $tertiary-text; box-shadow: none; pointer-events: none;}
+    &.loading {pointer-events: none; position: relative; color: transparent;
+      &::after {position: absolute; width: 29px; height: 29px;
+        animation: spin 1s linear infinite; content: ""; top: 0; left: 0;
+        bottom: 0; right: 0; margin: auto; border-radius: 50%; pointer-events: none;
+        border: $primary-bg 2px solid; border-top-color: rgba($primary-bg, 0.2);
+      }
+    }
+    &-danger {background: $error;
+      &:hover {background: #C72033;}
+      &:active {background: #B31B2C;}
+      &-light {background: rgba($error, 0.1); color: $error; box-shadow: none;
+        &:hover {background: rgba($error, 0.1); color: #C72033;}
+        &:active {background: rgba($error, 0.1); color: #B31B2C;}
+      }
+    }
+    &-secondary {background: $primary-bg; color: $primary-text;
+      box-shadow: 0 6px 30px rgba(#182126, 0.08);
+      &:hover, &:active {background: $primary-bg; color: $primary-text;}
+      &:disabled {background: $primary-bg; color: $tertiary-text;
+        box-shadow: 0 6px 30px rgba(#182126, 0.08);
+      }
+      &.loading::after {border-color: $primary; border-top-color: rgba($primary, 0.2);}
+    }
+    &-tertiary {background: $secondary-bg; color: $primary-text; box-shadow: none; font-weight: 400;
+      &:hover, &:active {background: $secondary-bg; color: $primary-text;}
+    }
+    &-block {display: block; width: 100%;}
+    &-round {border-radius: 50%; padding: 0 10px; width: 44px; height: 44px;}
+    &-small {font-size: $small; padding: 8px 12px; border-radius: 12px;
+      &.loading::after {width: 17px; height: 17px;}
+    }
+    .icon {margin-right: 0.5rem;}
+  }
+  &-skeleton {position: absolute; top: 0; left: 0; width: 100%; height: 100%;}
+}

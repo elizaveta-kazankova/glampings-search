@@ -1,0 +1,4 @@
+.zoombutton {border-radius: 50px; box-shadow: 0 4px 10px rgba(#000, 0.07);
+  &-zoomin {border-radius: 50% 50% 0 0; box-shadow: none;}
+  &-zoomout {border-radius: 0 0 50% 50%; box-shadow: none;}
+}

@@ -1,0 +1,10 @@
+@use '/src/styles/vars' as *;
+
+$cluster-size: 44px;
+
+.cluster {width: $cluster-size; height: $cluster-size; border-radius: 50%;
+  background: $primary-bg; box-shadow: 0 4px 10px rgba(#000, 0.07);
+  display: flex; align-items: center; justify-content: center; font-size: $small;
+  font-weight: 700; position: absolute; left: calc(-1 * $cluster-size / 2);
+  top: calc(-1 * $cluster-size / 2); text-decoration: none;
+}

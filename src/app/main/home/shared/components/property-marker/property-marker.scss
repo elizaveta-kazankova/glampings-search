@@ -1,0 +1,9 @@
+@use '/src/styles/vars' as *;
+
+.property-marker {
+  &-image {width: 100%; height: 100%; box-sizing: border-box;
+    border-radius: 50%; border: 2px solid $primary-bg;
+    filter: drop-shadow(0 4px 10px rgba(#000, 0.07));
+    background: $secondary-bg no-repeat center center; background-size: cover;
+  }
+}
